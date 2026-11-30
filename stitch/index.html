@@ -46,7 +46,7 @@
         </select>
       </label>
       <div class="spacer"></div>
-      <button id="taaBtn" class="ghost" title="Temporal anti-aliasing (G)">TAA: on</button>
+      <button id="taaBtn" class="ghost" title="Temporal anti-aliasing (G)">TAA: off</button>
       <button id="tourBtn" class="ghost">▶ Tour</button>
       <button id="benchBtn" class="ghost">⏱ Benchmark</button>
     </div>
@@ -66,7 +66,7 @@
   <aside class="panel">
     <h2>The stitch</h2>
     <ol class="pipe" id="pipe">
-      <li data-k="raw"><b>Raw renderer</b><span>WebGL2 · owns the world: geometry, every grass blade, base colour, moving wisps · 32-ch G-buffer · jitter + TAA</span><i>–</i></li>
+      <li data-k="raw"><b>Raw renderer</b><span>WebGL2 · owns the world: geometry, every grass blade, base colour, moving wisps · 32-ch G-buffer · optional TAA</span><i>–</i></li>
       <li data-k="read"><b>Hand-off</b><span>readPixels → 8 × RGBA32F</span><i>–</i></li>
       <li data-k="paint"><b>Painter</b><span id="epLabel">ONNX · 296k params</span><i>–</i></li>
       <li data-k="ref" class="muted"><b>Film reference</b><span>what it replaces · bounce light, 15 soft-shadowed lights, coloured fog, 2×2 SSAA · not on the frame path</span><i>–</i></li>
@@ -88,7 +88,7 @@
 </main>
 
 <footer>
-  Kiroween 2026 · Frankenstein category · <a href="https://github.com/" id="repoLink">source</a>
+  Kiroween 2026 · Frankenstein category · <a href="https://github.com/elango5292/frankenframe" id="repoLink">source</a>
 </footer>
 
 <script type="module" src="app.js"></script>

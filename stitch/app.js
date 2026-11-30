@@ -3,8 +3,8 @@
 //   raw/   : the WebGL2 engine — owns the world (geometry, every grass blade, base
 //            colour, the drifting wisps) and none of the expensive light
 //   model/ : the ONNX painter (PyTorch-trained) running in onnxruntime-web
-// The engine jitters its camera each frame and resolves with TAA, so edges and
-// blades stay stable. The film-grade reference is too slow for live play; it is
+// TAA (camera jitter + reprojection) is available on G but off by default: the
+// blades are already anti-aliased analytically in the raw pass. The film-grade reference is too slow for live play; it is
 // rendered in strips whenever the camera rests (wisps pause so both sides match).
 // =============================================================================
 import * as ort from 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.webgpu.min.mjs';
@@ -29,7 +29,7 @@ const LABEL = {
   paint: `PAINTED · live · ${W * UP}×${H * UP}`, ref: 'REFERENCE',
 };
 
-const state = { layout: 'split', left: 'raw:frame', right: 'paint', split: 0.5, taa: true, freeze: false };
+const state = { layout: 'split', left: 'raw:frame', right: 'paint', split: 0.5, taa: false, freeze: false };
 const stats = { raw: 0, read: 0, paint: 0, fps: 0 };
 const ema = (k, v) => { stats[k] = stats[k] ? stats[k] * 0.9 + v * 0.1 : v; };
 

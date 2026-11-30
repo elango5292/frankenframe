@@ -45,9 +45,9 @@ So FrankenFrame splits the frame along that line:
      marching). It has no fog density, no shadow and no transmittance: those are the painter's job
    - a hard moon shadow
 
-   Every frame the engine also nudges its camera by a sub-pixel amount and resolves the final image
-   with **temporal anti-aliasing (TAA)**, reprojecting the previous frame through the world positions
-   it already knows. On screen the raw frame is flat, textured and unlit.
+   The engine also has optional **temporal anti-aliasing (TAA)**, off by default: it nudges the
+   camera by a sub-pixel amount each frame and reprojects the previous frame through the world
+   positions it already knows. On screen the raw frame is flat, textured and unlit.
 2. **The painter** (`model/`) is a small network that knows exactly **one** look and only this
    G-buffer layout. It turns the raw frame into the lit 640×384 frame. It never decides what
    exists; it only decides how light behaves on what the engine drew, **wherever the lights are**.
@@ -89,8 +89,8 @@ Each part is ordinary on its own. The point is how they're sewn together:
 - **onnxruntime-web on WebGPU** runs the painter in the browser, fed straight from WebGL's
   `readPixels`. The network takes the eight render targets in NHWC layout, exactly as WebGL hands
   them over, and returns RGBA ready for `texSubImage2D`.
-- **TAA** in the engine (WebGL2) smooths what the painter returns, using the engine's own world
-  positions for reprojection.
+- **TAA** (optional, off by default, **G**) in the engine (WebGL2) can smooth what the painter
+  returns, using the engine's own world positions for reprojection.
 
 ## Run it
 
@@ -206,6 +206,8 @@ model/                     the brain: the painter
   eval_ckpt.py               held-out PSNR of a checkpoint
   test_glow.py               checks for the fog-glow term (closed form, shader constants, G-buffer channels)
   web/painter.js             onnxruntime-web wrapper
+  export/haunt.onnx          the shipped painter (v7, eight inputs)
+  export/v6/                 the previous painter (seven inputs, no fog glow), kept for comparison
 stitch/                    the stitches: the demo page that wires engine → painter
   index.html, app.js         the demo
   eval.html, eval.js         the measurement harness (PSNR per view, halo metric, stage timings)
@@ -255,8 +257,9 @@ glow rather than the extra training. The halo boxes themselves are not a PSNR ef
 frames fell from 14–18% (binary blades with distance popping) to 7.5–11% (anti-aliased coverage,
 smooth distance fade). Most of what remains is real parallax: near blades genuinely move. On a
 constant-speed camera glide TAA cuts frame-to-frame noise in the painted output by 19% by our
-metric, which also counts real motion and so understates the visible difference. Toggle it with
-**G** and judge by eye. (Both figures were measured on v6 and not repeated; TAA costs 0.2 ms in
+metric, which also counts real motion and so understates the visible difference. It is off by
+default: on screen it softens the painted frame and smears it while moving, which looked worse to us
+than the shimmer it removes. Toggle it with **G** and judge by eye. (Both figures were measured on v6 and not repeated; TAA costs 0.2 ms in
 the current harness.)
 
 **What the painter gets right:** soft moonlight and shadows, ground mist and fog depth, the moon
@@ -356,3 +359,7 @@ below our 1.15 threshold), so it is reported but is not a pass/fail test.
   resume. (Tested by real power cuts, three times.)
 - Screen-space effects (vignette, grain) are applied after painting, not learned: a
   translation-invariant CNN cannot know where the screen edge is.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
