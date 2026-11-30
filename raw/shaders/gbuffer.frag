@@ -7,7 +7,7 @@
 // none of the expensive LIGHT: no soft shadows, no bounce light, no fog, no
 // translucency, no supersampling. The painter does the rest.
 //
-// Layout (7 x RGBA32F render targets, 28 channels; mirrored in model/painter.py):
+// Layout (8 x RGBA32F render targets, 32 channels; mirrored in model/painter.py):
 //   o0 = (normal.xyz,  depth / FAR)                       sky: (ray dir, 1)
 //   o1 = (world.xyz,   moon N.L * hard shadow)            sky: (ray dir * 50, moon glow)
 //   o2 = (tag / 10,    instance hash, N.V, blade alpha at the pixel centre)
@@ -15,6 +15,11 @@
 //   o4 = blade height fraction at the same four 2x pixels (0 where there is no blade)
 //   o5 = (base colour rgb, emissive strength)              of what the pixel shows
 //   o6 = (unshadowed local light rgb from pumpkins + wisps, 0)
+//   o7 = (fog glow rgb, 0)
+//
+// o0..o6 are the v6 layout, unchanged. Fog glow = wispGlow(): the closed-form, unshadowed integral of
+// the wisp kernel along the view ray to the visible surface / blade / sky (scene.glsl). It is its own
+// target so that the painter can take it as a separate input (no wider Concat on the WebGPU path).
 // =============================================================================
 
 layout(location = 0) out vec4 o0;
@@ -24,6 +29,7 @@ layout(location = 3) out vec4 o3;
 layout(location = 4) out vec4 o4;
 layout(location = 5) out vec4 o5;
 layout(location = 6) out vec4 o6;
+layout(location = 7) out vec4 o7;
 
 const int RAW_OCTAVES = 3;   // base colour detail the engine pays for (the reference uses 7)
 
@@ -53,6 +59,9 @@ void main() {
     vec3 bn; float bs, bid, alpha;
     float tB = shellGrass(ro, rd, tHit, pa, bn, bs, bid, alpha);
     bool blade = tB > 0.0 && alpha > 0.5;          // the centre sample's dominant surface
+
+    // unshadowed fog glow of the wisps up to what this pixel shows (blade, surface, wisp sphere or sky)
+    o7 = vec4(wispGlow(ro, rd, blade ? tB : tHit), 0.0);
 
     if (h.x < 0.0 && !blade) {
         o0 = vec4(rd, 1.0);

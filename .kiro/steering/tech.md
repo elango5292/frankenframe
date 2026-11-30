@@ -22,7 +22,7 @@ The Python renderer (`model/render.py`) compiles the GLSL files in `raw/shaders/
 
 ## G-buffer hand-off
 
-The engine renders to 7 RGBA32F textures at 320×192. The painter takes them as 7 NHWC float32 inputs named `t0`–`t6`, exactly as `readPixels` returns them (no reordering, no channel swapping). The ONNX model's input names match these keys.
+The engine renders to 8 RGBA32F textures at 320×192 (32 channels). The painter takes them as 8 NHWC float32 inputs named `t0`–`t7`, exactly as `readPixels` returns them (no reordering, no channel swapping). The ONNX model's input names match these keys. `t0`–`t6` are the original seven targets; `t7` is the engine's fog glow (see `structure.md`). The painter concatenates only `t0`–`t6`; `t7` is fed to the stem separately.
 
 ## Neural network
 
@@ -36,14 +36,14 @@ The engine renders to 7 RGBA32F textures at 320×192. The painter takes them as 
 
 `export.py` exports the trained `Painter` to `export/haunt.onnx` (opset 17) with dynamic height/width axes. After export it:
 
-1. Checks that the widest `Concat` node in the graph has ≤ 7 inputs (the WebGPU storage-buffer limit leaves 1 slot for the output; `assert widest <= 7` in `export.py`).
+1. Checks that the widest `Concat` node in the graph has ≤ 7 inputs (the WebGPU storage-buffer limit leaves 1 slot for the output; `assert widest <= 7` in `export.py`). The graph has 8 inputs (`t0`–`t7`), but only `t0`–`t6` are concatenated.
 2. Runs PyTorch and ONNX side-by-side on 4 held-out frames and asserts `max_abs_diff < 1e-3`.
 
 ## Hard constraints
 
 ### WebGPU: 8 storage buffers per shader stage
 
-onnxruntime-web's WebGPU backend binds one storage buffer per `Concat` input plus one for the output. The cap is 8 buffers per stage, so a `Concat` with 8 inputs would exceed it. The widest `Concat` in the exported graph joins the 7 render targets (`t0`–`t6`) plus 1 output buffer = 8 total. `export.py` asserts this after every export. Any change to the network that introduces a wider `Concat` will break the WebGPU path.
+onnxruntime-web's WebGPU backend binds one storage buffer per `Concat` input plus one for the output. The cap is 8 buffers per stage, so a `Concat` with 8 inputs would exceed it. The widest `Concat` in the exported graph joins the 7 render targets `t0`–`t6` plus 1 output buffer = 8 total. The 8th render target `t7` (the fog glow) is deliberately NOT part of that Concat: the painter reads it separately and the stem adds it as two more `SplitConv1x1` parts. `export.py` asserts `widest <= 7` after every export. Any change to the network that introduces a wider `Concat` will break the WebGPU path, so a 9th target must be fed to the stem the same way.
 
 The `SplitConv1x1` class exists specifically to avoid a wide `Concat` at the stem: instead of `Conv(Cat([t0,...,t6, fourier_features,...]))`, it computes the 1×1 conv as a sum of partial convolutions, one per input group, producing no `Concat` node at all in the ONNX graph.
 
@@ -66,7 +66,7 @@ The film-grade reference renderer (`render.py` and `engine.js`) renders in horiz
 
 ## Browser requirements
 
-- WebGL2 with `EXT_color_buffer_float` and at least 7 draw buffers (`MAX_DRAW_BUFFERS ≥ 7`).
+- WebGL2 with `EXT_color_buffer_float` and at least 8 draw buffers and colour attachments (`MAX_DRAW_BUFFERS ≥ 8`, `MAX_COLOR_ATTACHMENTS ≥ 8`; 8 measured in Chromium on Apple M6, other devices not verified).
 - WebGPU for full-speed painter inference (falls back to WASM/CPU without it).
 - HTTPS (or `localhost`): WebGPU is only available on secure origins.
 - No backend: the demo is entirely static files.

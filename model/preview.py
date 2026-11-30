@@ -30,9 +30,11 @@ for i, (p, yaw, pitch) in enumerate(VIEWS):
     up = lambda x: np.repeat(np.repeat(x, 2, 0), 2, 1)
     light = flip(np.clip(g[24:27].transpose(1, 2, 0) * 2.0, 0, 1))
     base = flip(np.clip(g[20:23].transpose(1, 2, 0) * 1.6, 0, 1))
+    # fog glow rgb = t7.rgb = channels 28, 29, 30; soft-clipped like raw_view.frag mode 9
+    glow = flip(1.0 - np.exp(-1.5 * g[28:31].transpose(1, 2, 0)))
     # the four 2x blade-coverage samples, unpacked to the output resolution
     blades = np.zeros((g.shape[1] * 2, g.shape[2] * 2), np.float32)
     blades[0::2, 0::2], blades[0::2, 1::2], blades[1::2, 0::2], blades[1::2, 1::2] = g[12], g[13], g[14], g[15]
     blades = np.stack([flip(blades)] * 3, -1)
-    Image.fromarray((np.concatenate([up(base), up(light), blades, flip(a) / 255.0], axis=1) * 255).astype(np.uint8)).save(OUT / f"view{i}.png")
+    Image.fromarray((np.concatenate([up(base), up(light), up(glow), blades, flip(a) / 255.0], axis=1) * 255).astype(np.uint8)).save(OUT / f"view{i}.png")
     print(f"view{i}: raw gbuffer {tg*1e3:.1f} ms   film reference {ta*1e3:.0f} ms ({a.shape[1]}x{a.shape[0]})")

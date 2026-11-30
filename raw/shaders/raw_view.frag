@@ -5,9 +5,10 @@
 // mode 3: tags    mode 4: shades (moon, local light, N.V)    mode 5: world-position contours
 // mode 6: grass blades at 2x (the engine's blade layer)      mode 7: base colour
 // mode 8: unshadowed local light (pumpkins + moving wisps)
+// mode 9: fog glow (unshadowed wisp in-scattering along the view ray: the 8th target, rgb)
 // =============================================================================
 
-uniform sampler2D uG0, uG1, uG2, uG3, uG4, uG5, uG6;
+uniform sampler2D uG0, uG1, uG2, uG3, uG4, uG5, uG6, uG7;
 uniform int uMode;
 uniform vec4 uViewport;   // x, y, w, h of the destination rectangle in canvas pixels
 in vec2 vUv;
@@ -59,6 +60,9 @@ void main() {
         col = g0.w >= 1.0 ? vec3(0.08, 0.09, 0.16) : min(g5.rgb * 1.6, vec3(1.0));
     } else if (uMode == 8) {
         col = min(g6.rgb * 2.0, vec3(1.0));
+    } else if (uMode == 9) {
+        vec3 glow = texelFetch(uG7, px, 0).rgb;      // values reach about 2.7: soft-clip for display
+        col = vec3(1.0) - exp(-1.5 * glow);
     } else {
         if (g0.w >= 1.0) {
             col = vec3(0.10, 0.11, 0.20) + vec3(0.6) * g1.w;

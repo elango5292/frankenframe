@@ -2,7 +2,7 @@
 finished frame in ONE fixed style. It is not a general image model; it only
 knows this G-buffer layout and this one look, which is why it can be tiny.
 
-The network takes the three raw render targets exactly as WebGL's readPixels
+The network takes the raw render targets exactly as WebGL's readPixels
 hands them over (NHWC, RGBA float32), so the browser does zero reshuffling:
 
     t0 (1,H,W,4) = normal.xyz, depth/FAR
@@ -12,6 +12,12 @@ hands them over (NHWC, RGBA float32), so the browser does zero reshuffling:
     t4 (1,H,W,4) = grass-blade height fraction at the same four 2x pixels
     t5 (1,H,W,4) = base colour rgb, emissive strength
     t6 (1,H,W,4) = unshadowed local light rgb (pumpkins + moving wisps), 0
+    t7 (1,H,W,4) = fog glow rgb, 0
+
+t0..t6 are concatenated into the 28-channel v6 input (a Concat of 7 inputs: the widest the WebGPU
+backend allows). t7 is the engine's closed-form, unshadowed integral of the wisp kernel along the view
+ray (scene.glsl wispGlow); it joins the stem as separate parts (linear and log1p(4x)), never through a
+Concat. The painter adds the shadowing, patchy density and surface interaction.
 
 and returns (1, 2H, 2W, 4) RGBA in [0,1] (alpha = 1), ready to upload as a texture.
 
@@ -89,7 +95,7 @@ class Painter(nn.Module):
         self.register_buffer("A", torch.tensor(AXIS_FREQS).view(1, -1, 1, 1, 1) * 2 * math.pi)
         self.register_buffer("A_hi", torch.tensor(HI_AXIS_FREQS).view(1, -1, 1, 1, 1) * 2 * math.pi)
         self.register_buffer("tags", torch.arange(NUM_TAGS, dtype=torch.float32).view(1, NUM_TAGS, 1, 1))
-        n_feat = 4 + 1 + 1 + 3 + NUM_TAGS + 4 + 4 + 4 + 3 + 2 * N_FOURIER + 2 * 3 * len(AXIS_FREQS)
+        n_feat = 4 + 1 + 1 + 3 + NUM_TAGS + 4 + 4 + 4 + 3 + 2 * N_FOURIER + 2 * 3 * len(AXIS_FREQS) + 6   # 94 (v6) + glow 3 + log glow 3 = 100
         # --- low-res U-Net: lighting, materials, atmosphere
         self.stem = SplitConv1x1(n_feat, stem)
         self.enc0 = conv(stem, w0)
@@ -120,12 +126,16 @@ class Painter(nn.Module):
         onehot = F.relu(1.0 - (tag * NUM_TAGS - self.tags).abs())
         # normal+depth(4) height*0.2 moon inst/ndv/alpha(3) onehot(10) blade alpha(4) blade height(4)
         # base colour+emissive(4) log local light(3) + positional encoding
+        # (the v6 inputs, unchanged; the fog glow from t7 is appended by forward())
         return [g[:, 0:4], g[:, 5:6] * 0.2, g[:, 7:8], g[:, 9:12], onehot, g[:, 12:16], g[:, 16:20],
                 g[:, 20:24], torch.log1p(g[:, 24:27] * 4.0)] + self.encode(pos, self.B, self.A)
 
-    def forward(self, t0, t1, t2, t3, t4, t5, t6):
+    def forward(self, t0, t1, t2, t3, t4, t5, t6, t7):
+        # the 7 v6 targets are concatenated as before: this stays the widest Concat in the ONNX graph
         g = torch.cat([t0, t1, t2, t3, t4, t5, t6], dim=3).permute(0, 3, 1, 2)  # NHWC -> NCHW, 28 ch
-        x = self.stem(self.features(g))
+        # the engine's fog glow (t7.rgb) joins the stem as two separate parts, never through a Concat
+        glow = t7[..., :3].permute(0, 3, 1, 2)
+        x = self.stem(self.features(g) + [glow, torch.log1p(glow * 4.0)])
         e0 = self.enc0(x)
         e1 = self.down1(e0)
         e2 = self.down2(e1)
@@ -144,11 +154,11 @@ class Painter(nn.Module):
         return rgba.permute(0, 2, 3, 1)  # NHWC for direct texture upload
 
 
-N_TARGETS = 7
+N_TARGETS = 8
 
 
 def split_gbuffer(x: torch.Tensor):
-    """(N,28,H,W) dataset tensor -> seven NHWC tensors as WebGL readPixels gives them."""
+    """(N,32,H,W) dataset tensor -> eight NHWC tensors as WebGL readPixels gives them."""
     x = x.permute(0, 2, 3, 1)
     return tuple(x[..., 4 * i:4 * i + 4] for i in range(N_TARGETS))
 

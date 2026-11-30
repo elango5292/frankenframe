@@ -2,15 +2,15 @@
 // raw/web/engine.js — the ENGINE half of FrankenFrame, in the browser.
 //
 // A WebGL2 renderer that owns the world state and none of the expensive light.
-// Every frame it produces a 28-channel G-buffer (geometry, tags, every grass blade,
-// base colour, unshadowed light from the moving wisps) from the shared SDF scene in
+// Every frame it produces a 32-channel G-buffer (geometry, tags, every grass blade,
+// base colour, unshadowed light and the fog glow of the moving wisps) from the shared SDF scene in
 // raw/shaders. It jitters its camera by a sub-pixel amount each frame and resolves
 // the final image with temporal anti-aliasing. It can also run the expensive
 // reference shaders, which exist only so the demo can compare against them.
 // =============================================================================
 
 const ES_HEADER = '#version 300 es\nprecision highp float;\nprecision highp int;\n';
-export const N_TARGETS = 7;
+export const N_TARGETS = 8;
 
 async function fetchText(url) {
   const r = await fetch(url);
@@ -61,7 +61,7 @@ function makeTex(gl, w, h, internal, format, type, filter) {
   return t;
 }
 
-export const RAW_MODES = { frame: 0, normals: 1, depth: 2, tags: 3, shades: 4, contours: 5, blades: 6, albedo: 7, lights: 8 };
+export const RAW_MODES = { frame: 0, normals: 1, depth: 2, tags: 3, shades: 4, contours: 5, blades: 6, albedo: 7, lights: 8, fogglow: 9 };
 
 // Halton (2, 3): low-discrepancy sub-pixel offsets for TAA, in [-0.5, 0.5) pixels
 function halton(i, b) { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }
@@ -72,7 +72,9 @@ export class RawEngine {
     const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL2 is not available in this browser.');
     if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('EXT_color_buffer_float is required.');
-    if (gl.getParameter(gl.MAX_DRAW_BUFFERS) < N_TARGETS) throw new Error(`${N_TARGETS} render targets are required.`);
+    if (gl.getParameter(gl.MAX_DRAW_BUFFERS) < N_TARGETS || gl.getParameter(gl.MAX_COLOR_ATTACHMENTS) < N_TARGETS) {
+      throw new Error(`${N_TARGETS} render targets are required (MAX_DRAW_BUFFERS ${gl.getParameter(gl.MAX_DRAW_BUFFERS)}, MAX_COLOR_ATTACHMENTS ${gl.getParameter(gl.MAX_COLOR_ATTACHMENTS)}).`);
+    }
     this.gl = gl; this.canvas = canvas;
     this.w = width; this.h = height; this.up = up; this.fov = fov * Math.PI / 180;
     this.ow = width * up; this.oh = height * up;   // painted / reference output size
@@ -99,7 +101,7 @@ export class RawEngine {
     };
     this.vs = vs;
 
-    // G-buffer: 7 x RGBA32F (see gbuffer.frag for the layout)
+    // G-buffer: 8 x RGBA32F (see gbuffer.frag for the layout)
     this.gtex = Array.from({ length: N_TARGETS }, () => makeTex(gl, width, height, gl.RGBA32F, gl.RGBA, gl.FLOAT, gl.NEAREST));
     this.gfbo = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.gfbo);

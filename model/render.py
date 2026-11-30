@@ -19,7 +19,7 @@ W, H = 320, 192          # raw G-buffer resolution (both divisible by 16)
 UP = 2                   # the painter (and the reference) output at UP x the raw resolution
 FOV = math.radians(62.0)
 FAR = 60.0
-N_TARGETS = 7            # G-buffer render targets (28 channels), see raw/shaders/gbuffer.frag
+N_TARGETS = 8            # G-buffer render targets (32 channels), see raw/shaders/gbuffer.frag
 
 # Where the wisps float when nothing moves them (the game drifts them around these).
 DEFAULT_WISPS = [(-5.6, 1.55, -2.6), (4.6, 1.90, -10.4), (9.6, 1.35, 8.2),
@@ -75,7 +75,7 @@ class Renderer:
             prog["uWisps"].write(np.asarray(self.wisps, dtype="f4").tobytes())
 
     def gbuffer(self, pos, yaw, pitch) -> np.ndarray:
-        """(28, H, W) float32, rows bottom-up (GL convention, same as WebGL readPixels)."""
+        """(32, H, W) float32, rows bottom-up (GL convention, same as WebGL readPixels)."""
         self._uniforms(self.prog["gbuffer"], pos, yaw, pitch, 1.0)
         self.gfbo.use(); self.gfbo.clear()
         self.vao["gbuffer"].render(moderngl.TRIANGLES, vertices=3)

@@ -72,6 +72,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--style", default="haunt")
     ap.add_argument("--data", default="data")
+    ap.add_argument("--gbuffer", default="gbuffer.npy", help="G-buffer file inside --data")
     ap.add_argument("--steps", type=int, default=24000)
     ap.add_argument("--warm", type=int, default=3000, help="reconstruction-only steps before the GAN joins")
     ap.add_argument("--batch", type=int, default=12)
@@ -88,7 +89,7 @@ def main():
     dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     torch.manual_seed(0)
     data = Path(args.data)
-    X = np.load(data / "gbuffer.npy", mmap_mode="r")
+    X = np.load(data / args.gbuffer, mmap_mode="r")
     Y = np.load(data / f"{args.style}.npy", mmap_mode="r")
     n = X.shape[0]; ntr = n - args.val
     print(f"loading {n} frames into RAM ...", flush=True)

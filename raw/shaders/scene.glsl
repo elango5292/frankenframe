@@ -406,3 +406,26 @@ vec3 cheapLight(vec3 p, vec3 n) {
     }
     return acc;
 }
+
+// Unshadowed fog glow of the six wisps along the view ray from the camera to tEnd (the visible
+// surface, blade or sky): the integral of the wisp kernel 1 / (1 + K * d^2), d = distance from the
+// wisp to the ray point, in closed form (atan, no ray marching), coloured per wisp. K is the
+// kernel constant of the film reference's volumetrics() in haunt_common.glsl (keep in sync:
+// model/test_glow.py compares the two). Density, WISP_FOG, transmittance and moon shadow are NOT
+// included: the painter learns those. rd must be normalised. T is clamped to the reference's
+// marched range (40 m).
+const float WISP_GLOW_K = 6.0;
+vec3 wispGlow(vec3 ro, vec3 rd, float tEnd) {
+    float T = min(tEnd, 40.0);
+    if (T <= 0.0) return vec3(0.0);
+    vec3 acc = vec3(0.0);
+    for (int i = 0; i < NUM_WISPS; i++) {
+        vec3 dl = WISPS[i] - ro;
+        float t0 = dot(dl, rd);                                   // closest approach along the ray
+        float b2 = max(dot(dl, dl) - t0 * t0, 0.0);               // squared miss distance
+        float c = max(sqrt(b2 + 1.0 / WISP_GLOW_K), 1e-4);        // >= 1/sqrt(K): never zero
+        float s = (atan((T - t0) / c) - atan(-t0 / c)) / (WISP_GLOW_K * c);
+        acc += WISP_COLS[i] * s;
+    }
+    return acc;
+}

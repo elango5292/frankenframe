@@ -1,0 +1,258 @@
+{
+  "note": "Task 9: v6 baseline vs candidate haunt_glow.onnx in the same browser session (demo tab closed, GPU otherwise idle). The baseline ran the 7-input v6 model on this worktree's 8-target engine (it reads t0..t6); its PSNR equals the task-1 baseline exactly. Time gate is against the task-1 7-target baseline (39.25 ms).",
+  "baseline_same_session": {
+    "model": "../model/export/v6/haunt.onnx",
+    "perViewPsnr": [
+      29.78,
+      29.399,
+      29.726,
+      30.615,
+      27.03
+    ],
+    "wispFacingPsnr": 27.03,
+    "meanOtherPsnr": 29.88,
+    "timingMs": {
+      "engine": 8.6,
+      "handoff": 7.8,
+      "painter": 24.25,
+      "taa": 0.2,
+      "total": 40.85
+    },
+    "note": "8-target hand-off; the task-1 7-target baseline total was 39.25 ms"
+  },
+  "baseline_task1_total_ms": 39.25,
+  "layouts": [
+    [
+      [
+        -5.6,
+        1.34631,
+        -2.6
+      ],
+      [
+        7.52522,
+        2.22196,
+        -9.4487
+      ],
+      [
+        10.09184,
+        1.47989,
+        7.45804
+      ],
+      [
+        -12.18941,
+        1.88928,
+        14.05
+      ],
+      [
+        -5.87291,
+        2.26388,
+        10.48069
+      ],
+      [
+        6.70315,
+        1.53098,
+        -0.4632
+      ]
+    ],
+    [
+      [
+        -5.6,
+        1.76169,
+        -5.74332
+      ],
+      [
+        2.6197,
+        2.05639,
+        -9.87184
+      ],
+      [
+        8.65654,
+        1.51588,
+        8.13466
+      ],
+      [
+        -12.51046,
+        2.24659,
+        9.18591
+      ],
+      [
+        -4.09154,
+        2.7283,
+        16.04165
+      ],
+      [
+        6.87773,
+        1.51654,
+        -2.23939
+      ]
+    ],
+    [
+      [
+        -5.6,
+        1.29291,
+        -4.9327
+      ],
+      [
+        7.62558,
+        1.69175,
+        -8.55514
+      ],
+      [
+        9.44366,
+        1.15043,
+        7.42387
+      ],
+      [
+        -12.75891,
+        1.95069,
+        12.66429
+      ],
+      [
+        -2.22188,
+        2.38034,
+        12.90037
+      ],
+      [
+        7.36553,
+        1.28861,
+        -1.47766
+      ]
+    ]
+  ],
+  "candidate_run1": {
+    "model": "../model/export/haunt_glow.onnx",
+    "timestamp": "2026-11-30T08:59:07.983Z",
+    "painterEp": "webgpu",
+    "browser": "Chromium 156, macOS (Apple M6), WebGPU",
+    "wispFacingPsnr": 28.91,
+    "meanOtherPsnr": 30.837,
+    "haloMax": 1.0743,
+    "perView": [
+      {
+        "view": 0,
+        "layout": 0,
+        "psnr": 30.943,
+        "referenceMs": 635.6,
+        "haloMax": 1.0518
+      },
+      {
+        "view": 1,
+        "layout": 1,
+        "psnr": 31.179,
+        "referenceMs": 729.7,
+        "haloMax": 1.0743
+      },
+      {
+        "view": 2,
+        "layout": 2,
+        "psnr": 30.561,
+        "referenceMs": 965.6,
+        "haloMax": 0.885
+      },
+      {
+        "view": 3,
+        "layout": 0,
+        "psnr": 30.666,
+        "referenceMs": 629.5,
+        "haloMax": 1.0205
+      },
+      {
+        "view": 4,
+        "layout": 1,
+        "psnr": 28.91,
+        "referenceMs": 704,
+        "haloMax": 1.066
+      }
+    ],
+    "timingMs": {
+      "engine": 8.6,
+      "handoff": 7.5,
+      "painter": 24.3,
+      "taa": 0.2,
+      "total": 40.6
+    }
+  },
+  "candidate_run2": {
+    "model": "../model/export/haunt_glow.onnx",
+    "timestamp": "2026-11-30T08:59:19.378Z",
+    "painterEp": "webgpu",
+    "browser": "Chromium 156, macOS (Apple M6), WebGPU",
+    "wispFacingPsnr": 28.91,
+    "meanOtherPsnr": 30.837,
+    "haloMax": 1.0743,
+    "perView": [
+      {
+        "view": 0,
+        "layout": 0,
+        "psnr": 30.943,
+        "referenceMs": 649.3,
+        "haloMax": 1.0518
+      },
+      {
+        "view": 1,
+        "layout": 1,
+        "psnr": 31.179,
+        "referenceMs": 736.6,
+        "haloMax": 1.0743
+      },
+      {
+        "view": 2,
+        "layout": 2,
+        "psnr": 30.561,
+        "referenceMs": 952.9,
+        "haloMax": 0.885
+      },
+      {
+        "view": 3,
+        "layout": 0,
+        "psnr": 30.666,
+        "referenceMs": 621.1,
+        "haloMax": 1.0205
+      },
+      {
+        "view": 4,
+        "layout": 1,
+        "psnr": 28.91,
+        "referenceMs": 708.5,
+        "haloMax": 1.066
+      }
+    ],
+    "timingMs": {
+      "engine": 8.7,
+      "handoff": 7.5,
+      "painter": 24.2,
+      "taa": 0.2,
+      "total": 40.6
+    }
+  },
+  "gates": {
+    "R8.1 wisp-facing >= 27.5": [
+      28.91,
+      true
+    ],
+    "R8.2 other mean >= 29.88": [
+      30.837,
+      true
+    ],
+    "R8.2 no view < baseline - 0.1": [
+      "min delta +0.051 (view 4: 30.666 vs 30.615)",
+      true
+    ],
+    "R9.1 total <= 41.25 ms": [
+      40.6,
+      true
+    ],
+    "R9.2 parity < 1e-3": [
+      3.28e-07,
+      true
+    ],
+    "R9.2 widest Concat <= 7": [
+      7,
+      true
+    ],
+    "R9.2 GFLOP within 0.1 of 10.8": [
+      10.88,
+      true
+    ]
+  }
+}

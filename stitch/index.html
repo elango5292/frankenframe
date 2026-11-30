@@ -35,6 +35,7 @@
           <option value="raw:blades">G-buffer: grass blades (2×)</option>
           <option value="raw:albedo">G-buffer: base colour</option>
           <option value="raw:lights">G-buffer: unshadowed light</option>
+          <option value="raw:fogglow">G-buffer: fog glow</option>
           <option value="paint">Painted (live)</option>
         </select>
       </label>
@@ -65,8 +66,8 @@
   <aside class="panel">
     <h2>The stitch</h2>
     <ol class="pipe" id="pipe">
-      <li data-k="raw"><b>Raw renderer</b><span>WebGL2 · owns the world: geometry, every grass blade, base colour, moving wisps · 28-ch G-buffer · jitter + TAA</span><i>–</i></li>
-      <li data-k="read"><b>Hand-off</b><span>readPixels → 7 × RGBA32F</span><i>–</i></li>
+      <li data-k="raw"><b>Raw renderer</b><span>WebGL2 · owns the world: geometry, every grass blade, base colour, moving wisps · 32-ch G-buffer · jitter + TAA</span><i>–</i></li>
+      <li data-k="read"><b>Hand-off</b><span>readPixels → 8 × RGBA32F</span><i>–</i></li>
       <li data-k="paint"><b>Painter</b><span id="epLabel">ONNX · 296k params</span><i>–</i></li>
       <li data-k="ref" class="muted"><b>Film reference</b><span>what it replaces · bounce light, 15 soft-shadowed lights, coloured fog, 2×2 SSAA · not on the frame path</span><i>–</i></li>
     </ol>

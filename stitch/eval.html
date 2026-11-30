@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrankenFrame · evaluation harness</title>
+<style>
+  body { margin: 0; padding: 24px; background: #0d0b14; color: #d8d4e6; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  p.note { color: #8e89a6; margin: 4px 0 12px; }
+  #status { margin: 12px 0; color: #9fe8d6; white-space: pre-wrap; }
+  #status.error { color: #ff8a8a; }
+  table { border-collapse: collapse; margin: 8px 0 16px; }
+  th, td { border: 1px solid #2c2840; padding: 3px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  textarea { width: 100%; height: 280px; background: #14111e; color: #d8d4e6; border: 1px solid #2c2840; font: inherit; }
+  button { background: #2c2840; color: #d8d4e6; border: 1px solid #4a4466; padding: 4px 12px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  canvas { display: none; }
+</style>
+</head>
+<body>
+<h1>FrankenFrame · evaluation harness</h1>
+<p class="note">Query string: <code>?model=URL</code> (default <code>../model/export/haunt.onnx</code>), <code>?runs=N</code> timing repeats (default 30).
+  5 fixed views, 3 wisp layouts, 640×384 output. Keep the tab in front and the GPU otherwise idle while it runs.</p>
+<button id="rerun" disabled>Run again</button>
+<div id="status">Starting…</div>
+<div id="tables"></div>
+<h1>Results (JSON)</h1>
+<textarea id="results" readonly spellcheck="false"></textarea>
+<canvas id="gl" width="320" height="192"></canvas>
+<script type="module" src="eval.js"></script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 export class Painter {
   static _queue = Promise.resolve();
 
-  static async load(ort, url, { width, height, inputs = 7, preferWebGPU = true } = {}) {
+  static async load(ort, url, { width, height, inputs = 8, preferWebGPU = true } = {}) {
     const providers = [];
     if (preferWebGPU && 'gpu' in navigator) providers.push('webgpu');
     providers.push('wasm');
@@ -49,7 +49,10 @@ export class Painter {
     const dims = [1, h, w, 4];
     const t0 = performance.now();
     const feeds = {};
-    planes.forEach((p, i) => { feeds[`t${i}`] = new ort.Tensor('float32', p, dims); });
+    // a model may take fewer inputs than the engine produces (the 7-input v6 baseline next to the 8-input v7):
+    // feed only the inputs the session declares, in order t0, t1, ...
+    const n = this.session.inputNames ? this.session.inputNames.length : planes.length;
+    planes.slice(0, n).forEach((p, i) => { feeds[`t${i}`] = new ort.Tensor('float32', p, dims); });
     const out = await this.session.run(feeds);
     const rgba = out.rgba.data;   // Float32Array, NHWC
     this.lastMs = performance.now() - t0;

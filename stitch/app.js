@@ -25,6 +25,7 @@ const LABEL = {
   'raw:tags': 'RAW · tags', 'raw:shades': 'RAW · shades', 'raw:contours': 'RAW · world position',
   'raw:blades': 'RAW · grass blades (engine geometry, 2×)', 'raw:albedo': 'RAW · base colour',
   'raw:lights': 'RAW · unshadowed light (moving wisps)',
+  'raw:fogglow': 'RAW · fog glow (unshadowed wisp in-scattering)',
   paint: `PAINTED · live · ${W * UP}×${H * UP}`, ref: 'REFERENCE',
 };
 
@@ -110,7 +111,7 @@ async function boot() {
     wisps = new Wisps();
     engine.setWisps(wisps.update(0, true));
     msg.textContent = 'Stitching in the painter…';
-    painter = await Painter.load(ort, '../model/export/haunt.onnx', { width: W, height: H, inputs: 7 });
+    painter = await Painter.load(ort, '../model/export/haunt.onnx?v=7', { width: W, height: H, inputs: 8 });   // ?v: bust caches when the model changes
     window.__ff = { engine, player, painter, wisps, state, W, H, UP, ref };   // debugging / automated checks
     $('epLabel').textContent = `ONNX · ${painter.ep === 'webgpu' ? 'WebGPU' : 'WASM (CPU)'} · ${W}×${H} → ${W * UP}×${H * UP}`;
     msg.textContent = 'Compiling the film-grade reference shaders (comparison only)…';

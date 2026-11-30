@@ -1,0 +1,21 @@
+ok   (a) closed form vs 4096-step quadrature: wisp in front  (max err 1.50e-08)
+ok   (a) closed form vs 4096-step quadrature: wisp behind the camera  (max err 1.50e-08)
+ok   (a) closed form vs 4096-step quadrature: ray through a wisp  (max err 1.50e-08)
+ok   (a) closed form vs 4096-step quadrature: T = 40 (sky, tEnd = FAR)  (max err 2.38e-07)
+ok   (a) closed form vs 4096-step quadrature: T very small  (max err 5.47e-17)
+ok   (a) closed form vs 4096-step quadrature: T = 0  (max err 0.00e+00)
+ok   (a) closed form vs quadrature: 200 random rays  (max err 1.48e-07)
+ok   (b) K in scene.glsl equals the kernel literal in volumetrics()  (scene 6.0, reference 6.0)
+ok   (c) test setup: at least one wisp behind the camera  (wisps [1])
+ok   (c) the view contains sky, ground, grass blades and a wisp sphere  ({'sky': 32457, 'grass': 6607, 'blade': 7419, 'wisp sphere': 109})
+ok   (c) G-buffer glow.r (t6.w) vs numpy recomputation  (max err 1.45e-04, max value 1.115)
+ok   (c) G-buffer glow.g (t2.z) vs numpy recomputation  (max err 2.65e-04, max value 2.708)
+ok   (c) G-buffer glow.b (t2.w) vs numpy recomputation  (max err 1.57e-04, max value 1.822)
+ok   (c) glow on sky pixels  (max err 2.08e-04)
+ok   (c) glow on grass pixels  (max err 1.06e-04)
+ok   (c) glow on blade pixels  (max err 2.01e-06)
+ok   (c) glow on wisp sphere pixels  (max err 5.11e-05)
+ok   (c) the glow is not trivially zero  (max 2.708)
+ok   (d) glow channels are finite
+ok   (d) the whole G-buffer is finite
+ALL CHECKS PASSED

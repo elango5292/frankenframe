@@ -1,0 +1,697 @@
+{
+  "note": "Baseline for the wisp-fog-glow spec: shipped v6 painter, two consecutive runs in one session. meanOtherPsnr is the mean of the 4 non-wisp-facing views; the README figure of 29.3 dB is the mean of all 5 views (29.31).",
+  "allViewsMeanPsnr": 29.31,
+  "repeatability_maxPsnrDiffDb": 0,
+  "run1": {
+    "model": "../model/export/haunt.onnx",
+    "modelParam": "../model/export/haunt.onnx",
+    "timestamp": "2026-11-30T07:03:04.901Z",
+    "painterEp": "webgpu",
+    "runs": 30,
+    "size": {
+      "W": 320,
+      "H": 192,
+      "UP": 2
+    },
+    "definition": {
+      "views": [
+        [
+          0.6,
+          -12,
+          3.141592653589793,
+          0
+        ],
+        [
+          -4,
+          -2,
+          2.607521902479528,
+          0.1
+        ],
+        [
+          6,
+          -6,
+          -0.7,
+          -0.15
+        ],
+        [
+          0.8,
+          6,
+          0,
+          0.05
+        ],
+        [
+          -3,
+          -6,
+          2.4,
+          -0.1
+        ]
+      ],
+      "wispFacingView": 4,
+      "layoutT": [
+        0,
+        40,
+        90
+      ],
+      "eyeHeight": 1.65,
+      "fovDeg": 62,
+      "haloWindow": 96,
+      "haloCell": 8,
+      "haloNote": "wisps inside the frame and in front of the camera; occlusion not checked"
+    },
+    "wispFacingPsnr": 27.03,
+    "meanOtherPsnr": 29.88,
+    "haloMax": 1.0745,
+    "views": [
+      {
+        "view": 0,
+        "layout": 0,
+        "camera": {
+          "pos": [
+            0.6,
+            1.5591,
+            -12
+          ],
+          "yaw": 3.1416,
+          "pitch": 0
+        },
+        "psnr": 29.78,
+        "referenceMs": 646.6,
+        "halos": [
+          {
+            "wisp": 0,
+            "screen": [
+              530.8,
+              184.8
+            ],
+            "depth": 9.4,
+            "ratio": 0.9574,
+            "seam": 0.011761,
+            "other": 0.012284
+          },
+          {
+            "wisp": 2,
+            "screen": [
+              164.1,
+              190.7
+            ],
+            "depth": 19.46,
+            "ratio": 0.975,
+            "seam": 0.011398,
+            "other": 0.01169
+          },
+          {
+            "wisp": 3,
+            "screen": [
+              476.9,
+              196
+            ],
+            "depth": 26.05,
+            "ratio": 1.0745,
+            "seam": 0.008694,
+            "other": 0.008091
+          },
+          {
+            "wisp": 4,
+            "screen": [
+              412,
+              202
+            ],
+            "depth": 22.48,
+            "ratio": 1.0379,
+            "seam": 0.006576,
+            "other": 0.006336
+          },
+          {
+            "wisp": 5,
+            "screen": [
+              151,
+              191.2
+            ],
+            "depth": 11.54,
+            "ratio": 0.9401,
+            "seam": 0.012161,
+            "other": 0.012935
+          }
+        ],
+        "haloMax": 1.0745
+      },
+      {
+        "view": 1,
+        "layout": 1,
+        "camera": {
+          "pos": [
+            -4,
+            1.5176,
+            -2
+          ],
+          "yaw": 2.6075,
+          "pitch": 0.1
+        },
+        "psnr": 29.399,
+        "referenceMs": 746.7,
+        "halos": [
+          {
+            "wisp": 3,
+            "screen": [
+              357.3,
+              176.7
+            ],
+            "depth": 13.96,
+            "ratio": 1.0576,
+            "seam": 0.012514,
+            "other": 0.011832
+          },
+          {
+            "wisp": 4,
+            "screen": [
+              133.7,
+              184.8
+            ],
+            "depth": 15.62,
+            "ratio": 1.0457,
+            "seam": 0.009257,
+            "other": 0.008852
+          }
+        ],
+        "haloMax": 1.0576
+      },
+      {
+        "view": 2,
+        "layout": 2,
+        "camera": {
+          "pos": [
+            6,
+            1.7177,
+            -6
+          ],
+          "yaw": -0.7,
+          "pitch": -0.15
+        },
+        "psnr": 29.726,
+        "referenceMs": 1063.1,
+        "halos": [
+          {
+            "wisp": 1,
+            "screen": [
+              276.7,
+              237.5
+            ],
+            "depth": 2.97,
+            "ratio": 0.9041,
+            "seam": 0.011213,
+            "other": 0.012403
+          }
+        ],
+        "haloMax": 0.9041
+      },
+      {
+        "view": 3,
+        "layout": 0,
+        "camera": {
+          "pos": [
+            0.8,
+            1.6044,
+            6
+          ],
+          "yaw": 0,
+          "pitch": 0.05
+        },
+        "psnr": 30.615,
+        "referenceMs": 638.9,
+        "halos": [
+          {
+            "wisp": 0,
+            "screen": [
+              81.5,
+              166.4
+            ],
+            "depth": 8.58,
+            "ratio": 0.9541,
+            "seam": 0.009904,
+            "other": 0.01038
+          },
+          {
+            "wisp": 1,
+            "screen": [
+              459,
+              188.8
+            ],
+            "depth": 15.46,
+            "ratio": 1.0138,
+            "seam": 0.009939,
+            "other": 0.009804
+          },
+          {
+            "wisp": 5,
+            "screen": [
+              612.4,
+              172.4
+            ],
+            "depth": 6.45,
+            "ratio": 1.0085,
+            "seam": 0.010506,
+            "other": 0.010418
+          }
+        ],
+        "haloMax": 1.0138
+      },
+      {
+        "view": 4,
+        "layout": 1,
+        "camera": {
+          "pos": [
+            -3,
+            1.5639,
+            -6
+          ],
+          "yaw": 2.4,
+          "pitch": -0.1
+        },
+        "psnr": 27.03,
+        "referenceMs": 728.8,
+        "halos": [
+          {
+            "wisp": 0,
+            "screen": [
+              610.8,
+              257.2
+            ],
+            "depth": 1.92,
+            "ratio": 0.8478,
+            "seam": 0.006814,
+            "other": 0.008037
+          },
+          {
+            "wisp": 3,
+            "screen": [
+              260.6,
+              236.6
+            ],
+            "depth": 17.47,
+            "ratio": 0.9989,
+            "seam": 0.010725,
+            "other": 0.010737
+          },
+          {
+            "wisp": 4,
+            "screen": [
+              52,
+              246.3
+            ],
+            "depth": 16.79,
+            "ratio": 1.0629,
+            "seam": 0.008928,
+            "other": 0.0084
+          }
+        ],
+        "haloMax": 1.0629
+      }
+    ],
+    "timingMs": {
+      "engine": 8.5,
+      "handoff": 6.55,
+      "painter": 24,
+      "taa": 0.2,
+      "total": 39.25
+    },
+    "timingPerView": [
+      {
+        "engine": 8.5,
+        "handoff": 6.55,
+        "painter": 24,
+        "taa": 0.2
+      },
+      {
+        "engine": 7.1,
+        "handoff": 6.3,
+        "painter": 24.1,
+        "taa": 0.2
+      },
+      {
+        "engine": 9.4,
+        "handoff": 7.1,
+        "painter": 24,
+        "taa": 0.2
+      },
+      {
+        "engine": 7.6,
+        "handoff": 6.3,
+        "painter": 23.9,
+        "taa": 0.2
+      },
+      {
+        "engine": 8.8,
+        "handoff": 7,
+        "painter": 23.9,
+        "taa": 0.2
+      }
+    ],
+    "browser": "Chromium 156, macOS (Apple M6), WebGPU"
+  },
+  "run2": {
+    "model": "../model/export/haunt.onnx",
+    "modelParam": "../model/export/haunt.onnx",
+    "timestamp": "2026-11-30T07:03:25.355Z",
+    "painterEp": "webgpu",
+    "runs": 30,
+    "size": {
+      "W": 320,
+      "H": 192,
+      "UP": 2
+    },
+    "definition": {
+      "views": [
+        [
+          0.6,
+          -12,
+          3.141592653589793,
+          0
+        ],
+        [
+          -4,
+          -2,
+          2.607521902479528,
+          0.1
+        ],
+        [
+          6,
+          -6,
+          -0.7,
+          -0.15
+        ],
+        [
+          0.8,
+          6,
+          0,
+          0.05
+        ],
+        [
+          -3,
+          -6,
+          2.4,
+          -0.1
+        ]
+      ],
+      "wispFacingView": 4,
+      "layoutT": [
+        0,
+        40,
+        90
+      ],
+      "eyeHeight": 1.65,
+      "fovDeg": 62,
+      "haloWindow": 96,
+      "haloCell": 8,
+      "haloNote": "wisps inside the frame and in front of the camera; occlusion not checked"
+    },
+    "wispFacingPsnr": 27.03,
+    "meanOtherPsnr": 29.88,
+    "haloMax": 1.0745,
+    "views": [
+      {
+        "view": 0,
+        "layout": 0,
+        "camera": {
+          "pos": [
+            0.6,
+            1.5591,
+            -12
+          ],
+          "yaw": 3.1416,
+          "pitch": 0
+        },
+        "psnr": 29.78,
+        "referenceMs": 662.7,
+        "halos": [
+          {
+            "wisp": 0,
+            "screen": [
+              530.8,
+              184.8
+            ],
+            "depth": 9.4,
+            "ratio": 0.9574,
+            "seam": 0.011761,
+            "other": 0.012284
+          },
+          {
+            "wisp": 2,
+            "screen": [
+              164.1,
+              190.7
+            ],
+            "depth": 19.46,
+            "ratio": 0.975,
+            "seam": 0.011398,
+            "other": 0.01169
+          },
+          {
+            "wisp": 3,
+            "screen": [
+              476.9,
+              196
+            ],
+            "depth": 26.05,
+            "ratio": 1.0745,
+            "seam": 0.008694,
+            "other": 0.008091
+          },
+          {
+            "wisp": 4,
+            "screen": [
+              412,
+              202
+            ],
+            "depth": 22.48,
+            "ratio": 1.0379,
+            "seam": 0.006576,
+            "other": 0.006336
+          },
+          {
+            "wisp": 5,
+            "screen": [
+              151,
+              191.2
+            ],
+            "depth": 11.54,
+            "ratio": 0.9401,
+            "seam": 0.012161,
+            "other": 0.012935
+          }
+        ],
+        "haloMax": 1.0745
+      },
+      {
+        "view": 1,
+        "layout": 1,
+        "camera": {
+          "pos": [
+            -4,
+            1.5176,
+            -2
+          ],
+          "yaw": 2.6075,
+          "pitch": 0.1
+        },
+        "psnr": 29.399,
+        "referenceMs": 729,
+        "halos": [
+          {
+            "wisp": 3,
+            "screen": [
+              357.3,
+              176.7
+            ],
+            "depth": 13.96,
+            "ratio": 1.0576,
+            "seam": 0.012514,
+            "other": 0.011832
+          },
+          {
+            "wisp": 4,
+            "screen": [
+              133.7,
+              184.8
+            ],
+            "depth": 15.62,
+            "ratio": 1.0457,
+            "seam": 0.009257,
+            "other": 0.008852
+          }
+        ],
+        "haloMax": 1.0576
+      },
+      {
+        "view": 2,
+        "layout": 2,
+        "camera": {
+          "pos": [
+            6,
+            1.7177,
+            -6
+          ],
+          "yaw": -0.7,
+          "pitch": -0.15
+        },
+        "psnr": 29.726,
+        "referenceMs": 1018.7,
+        "halos": [
+          {
+            "wisp": 1,
+            "screen": [
+              276.7,
+              237.5
+            ],
+            "depth": 2.97,
+            "ratio": 0.9041,
+            "seam": 0.011213,
+            "other": 0.012403
+          }
+        ],
+        "haloMax": 0.9041
+      },
+      {
+        "view": 3,
+        "layout": 0,
+        "camera": {
+          "pos": [
+            0.8,
+            1.6044,
+            6
+          ],
+          "yaw": 0,
+          "pitch": 0.05
+        },
+        "psnr": 30.615,
+        "referenceMs": 657.6,
+        "halos": [
+          {
+            "wisp": 0,
+            "screen": [
+              81.5,
+              166.4
+            ],
+            "depth": 8.58,
+            "ratio": 0.9541,
+            "seam": 0.009904,
+            "other": 0.01038
+          },
+          {
+            "wisp": 1,
+            "screen": [
+              459,
+              188.8
+            ],
+            "depth": 15.46,
+            "ratio": 1.0138,
+            "seam": 0.009939,
+            "other": 0.009804
+          },
+          {
+            "wisp": 5,
+            "screen": [
+              612.4,
+              172.4
+            ],
+            "depth": 6.45,
+            "ratio": 1.0085,
+            "seam": 0.010506,
+            "other": 0.010418
+          }
+        ],
+        "haloMax": 1.0138
+      },
+      {
+        "view": 4,
+        "layout": 1,
+        "camera": {
+          "pos": [
+            -3,
+            1.5639,
+            -6
+          ],
+          "yaw": 2.4,
+          "pitch": -0.1
+        },
+        "psnr": 27.03,
+        "referenceMs": 741,
+        "halos": [
+          {
+            "wisp": 0,
+            "screen": [
+              610.8,
+              257.2
+            ],
+            "depth": 1.92,
+            "ratio": 0.8478,
+            "seam": 0.006814,
+            "other": 0.008037
+          },
+          {
+            "wisp": 3,
+            "screen": [
+              260.6,
+              236.6
+            ],
+            "depth": 17.47,
+            "ratio": 0.9989,
+            "seam": 0.010725,
+            "other": 0.010737
+          },
+          {
+            "wisp": 4,
+            "screen": [
+              52,
+              246.3
+            ],
+            "depth": 16.79,
+            "ratio": 1.0629,
+            "seam": 0.008928,
+            "other": 0.0084
+          }
+        ],
+        "haloMax": 1.0629
+      }
+    ],
+    "timingMs": {
+      "engine": 8.5,
+      "handoff": 6.4,
+      "painter": 24,
+      "taa": 0.2,
+      "total": 39.1
+    },
+    "timingPerView": [
+      {
+        "engine": 8.5,
+        "handoff": 6.4,
+        "painter": 24,
+        "taa": 0.2
+      },
+      {
+        "engine": 7.1,
+        "handoff": 6.2,
+        "painter": 23.9,
+        "taa": 0.2
+      },
+      {
+        "engine": 9.5,
+        "handoff": 7.1,
+        "painter": 24.1,
+        "taa": 0.2
+      },
+      {
+        "engine": 7.6,
+        "handoff": 6.3,
+        "painter": 24,
+        "taa": 0.2
+      },
+      {
+        "engine": 8.8,
+        "handoff": 6.85,
+        "painter": 23.9,
+        "taa": 0.2
+      }
+    ],
+    "browser": "Chromium 156, macOS (Apple M6), WebGPU"
+  }
+}
