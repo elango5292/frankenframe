@@ -1,0 +1,9 @@
+{
+  "name": "haunt",
+  "ckpt": "checkpoints/haunt.pt",
+  "bytes": 1232072,
+  "params": 295830,
+  "gflop_320x192_to_640x384": 10.85,
+  "widest_concat": 7,
+  "max_abs_diff_vs_torch": 3.5762786865234375e-07
+}

@@ -1,0 +1,7 @@
+# local environment and generated data (no trailing slashes: also matches symlinks)
+.venv
+model/data
+model/checkpoints
+model/*.log
+__pycache__
+.DS_Store

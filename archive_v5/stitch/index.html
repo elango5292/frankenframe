@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrankenFrame</title>
+<meta name="description" content="A game renderer with no textures, stitched to a tiny neural painter that paints a film-grade frame back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="stitch-l">Franken</span><span class="stitch-r">Frame</span></h1>
+  <p class="tag">A game renderer that draws <em>no textures</em> — stitched to a tiny neural painter that paints a film-grade frame back.</p>
+</header>
+
+<main>
+  <section class="stage-wrap">
+    <div class="toolbar" role="toolbar">
+      <div class="seg" id="layout" role="tablist" aria-label="Layout">
+        <button data-layout="split" class="on">Split</button>
+        <button data-layout="quad">Quad</button>
+        <button data-layout="single">Single</button>
+      </div>
+      <label>Left
+        <select id="leftView">
+          <option value="raw:frame">Raw frame (tags · shades · outlines)</option>
+          <option value="raw:normals">G-buffer: normals</option>
+          <option value="raw:depth">G-buffer: depth</option>
+          <option value="raw:tags">G-buffer: tags</option>
+          <option value="raw:shades">G-buffer: shades</option>
+          <option value="raw:contours">G-buffer: world position</option>
+          <option value="raw:blades">G-buffer: grass blades (2×)</option>
+          <option value="paint">Painted (live)</option>
+        </select>
+      </label>
+      <label>Right
+        <select id="rightView">
+          <option value="paint">Painted (live)</option>
+          <option value="ref">Reference (film shader, too slow for live)</option>
+        </select>
+      </label>
+      <div class="spacer"></div>
+      <button id="tourBtn" class="ghost">▶ Tour</button>
+      <button id="benchBtn" class="ghost">⏱ Benchmark</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="view" aria-label="Game view. Drag to look, WASD to walk."></canvas>
+      <div class="split-handle" id="splitHandle" data-no-look="1" aria-hidden="true"><span data-no-look="1">⟷</span></div>
+      <div class="labels" id="labels"></div>
+      <div class="loading" id="loading">
+        <div class="pump">🎃</div>
+        <div id="loadingMsg">Waking the dead…</div>
+      </div>
+    </div>
+    <p class="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>Shift</kbd> run · drag to look · <kbd>1</kbd> painted · <kbd>2</kbd> reference · <kbd>T</kbd> tour</p>
+  </section>
+
+  <aside class="panel">
+    <h2>The stitch</h2>
+    <ol class="pipe" id="pipe">
+      <li data-k="raw"><b>Raw renderer</b><span>WebGL2 · owns the world: geometry, every grass blade, wisps · 16-ch G-buffer</span><i>–</i></li>
+      <li data-k="read"><b>Hand-off</b><span>readPixels → 4 × RGBA32F</span><i>–</i></li>
+      <li data-k="paint"><b>Painter</b><span id="epLabel">ONNX · 295k params</span><i>–</i></li>
+      <li data-k="ref" class="muted"><b>Film reference</b><span>what it replaces · bounce light, 15 soft-shadowed lights, coloured fog, 2×2 SSAA · not on the frame path</span><i>–</i></li>
+    </ol>
+    <div class="fps"><span id="fps">–</span> fps painted</div>
+
+    <h2>Why</h2>
+    <p>Lighting is what real-time renderers struggle with: soft shadows from many lights, light bouncing between
+      surfaces, glowing fog. FrankenFrame splits the frame along that line. The <b>engine</b> owns the world:
+      what exists and where, down to every grass blade, exactly and consistently. The <b>painter</b>, a
+      295k-parameter network that knows one look, only decides how light behaves. It never invents content,
+      so the world it paints is always the game's world.</p>
+
+    <div id="bench" class="bench" hidden>
+      <h2>Benchmark</h2>
+      <div id="benchOut"></div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Kiroween 2026 · Frankenstein category · <a href="https://github.com/" id="repoLink">source</a>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
