@@ -17,9 +17,11 @@ const COLLIDERS = [
 ];
 
 export class Camera {
-  constructor(x = 0, z = -17.5, yaw = Math.PI) {
+  // default start: off the path, facing the moon, a dead tree, a pumpkin and a wisp
+  // straddling the split seam so both halves show the same objects
+  constructor(x = -1.8, z = -0.1, yaw = Math.PI / 4 + 0.07, pitch = 0.05) {
     this.pos = [x, groundH(x, z) + EYE, z];
-    this.yaw = yaw; this.pitch = 0.02;
+    this.yaw = yaw; this.pitch = pitch;
     this._m = new Float32Array(9);
   }
   forward() {
