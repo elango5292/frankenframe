@@ -1,0 +1,9 @@
+$ python3 model/check_layout.py   (system python3 3.9.6)
+ok   targets: 8 (gbuffer.frag 8, engine.js 8, painter.py 8, render.py 8, raw_view.frag 8, app.js 8, eval.js 8, painter.js 8, haunt.onnx 8)
+ok   manifest: bytes 1236746, widest_concat 7
+ok   wisps: 6 (scene.glsl 6, game.js 6, render.py 6, engine.js 6), home positions equal
+ok   ground: game.js, scene.glsl, render.py agree on 25 points
+real 0.04
+user 0.02
+sys 0.00
+exit 0

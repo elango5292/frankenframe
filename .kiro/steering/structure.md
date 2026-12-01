@@ -28,6 +28,8 @@ model/                     The painter: neural network, training, export
   export.py                  ONNX export + widest-Concat assertion + PyTorch/ONNX parity check
   bench.py                   Native timing: engine pass, readback, painter forward pass
   preview.py                 Sanity renders: base colour, light, blade layer, reference
+  check_layout.py            Layout contract check: render-target count, wisp count, groundH() agreement (stdlib only, read-only)
+  test_glow_pbt.py           Property-based tests for the fog-glow closed form (needs hypothesis, dev-only)
   web/
     painter.js               onnxruntime-web wrapper: WebGPU-first loading, serialised run() queue
   export/
@@ -50,6 +52,8 @@ stitch/                    The demo: wires engine → painter in the browser
   style.css                  Demo styling
 
 index.html                 Repo root redirect to stitch/
+
+.kiro/agents/frankenframe.json   Development agent: no shell, no writes to model/data, checkpoints or export; runs check_layout.py via hooks
 ```
 
 ## G-buffer layout
@@ -87,6 +91,8 @@ Changing which channels go in which render target, or adding/removing a render t
 | `model/preview.py`, `model/test_glow.py` | Channel indices used for the glow panel and the checks |
 | `model/web/painter.js` | `inputs=` default in `Painter.load(...)`; `paint()` feeds only as many inputs as the model declares |
 | `stitch/app.js`, `stitch/eval.js` | `inputs: 8` in the `Painter.load` calls |
+
+Run `python3 model/check_layout.py` from the repo root to confirm the change is complete: it must exit 0 with every check `ok`. A failure names each file and value that disagree. The same check covers the wisp count and the `groundH()` terrain function.
 
 After any such change: re-render training data (`datagen.py`), re-train, re-export, and verify the widest-Concat assertion still passes.
 

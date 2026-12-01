@@ -1,0 +1,16 @@
+hypothesis 6.170.27
+$ ../.venv/bin/python test_glow_pbt.py  (run 1)
+# hypothesis 6.170.27, profile 'repeatable' (derandomized, no database), K = 6.0
+ok   (a) finite and not negative
+ok   (b) non-decreasing in t_end
+ok   (c) no effect beyond the 40 m range
+ok   (d) each wisp bounded by pi / (K * c)
+ok   (e) translation of camera and wisps leaves glow unchanged
+ok   (f) wisp colour scales its contribution linearly
+ok   (g) closed form matches the numerical quadrature
+ALL PROPERTIES PASSED
+real 0.70
+user 0.60
+sys 0.02
+exit 0
+run 2: identical output, exit 0

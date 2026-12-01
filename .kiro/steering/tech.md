@@ -79,3 +79,9 @@ python3.12 -m venv .venv
 ```
 
 No other dependencies. `moderngl` requires a GL 4.1 capable GPU. Tested only on an Apple M6 Mac (via Metal's GL compatibility layer); other platforms have not been tested.
+
+## Development checks and the agent
+
+- `python3 model/check_layout.py` (repo root): stdlib only, Python 3.9 or newer, read-only, under 1 s. Checks that the render-target count, the wisp count and `groundH()` agree across files. Exit 0 means all `ok`; exit 1 prints every file and value that disagree.
+- `cd model && ../.venv/bin/python test_glow_pbt.py`: property tests for the fog-glow closed form. Needs `hypothesis` (`.venv/bin/pip install hypothesis`), a development-only dependency that the demo and the training pipeline do not use. Output is repeatable.
+- `.kiro/agents/frankenframe.json` is the development agent. It has no shell, so it cannot run training, data generation, tests or exports; the developer runs those. It is configured to deny writes to `model/data`, `model/checkpoints` and `model/export` (the permission rules have not been tested). Hooks run `check_layout.py` at session start and when the agent tries to stop. A PostToolUse hook also runs after writes, but in kiro-cli 3.7.1 its output does not reach the model, so the Stop hook is what forces a fix.

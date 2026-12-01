@@ -1,0 +1,36 @@
+{
+  "name": "frankenframe",
+  "description": "FrankenFrame development agent. Reads and edits source files only (no shell). The engine/painter layout contract is checked at session start and after every write.",
+  "prompt": "You work on FrankenFrame, a split renderer: the engine (raw/) owns world state and cheap rendering; the painter (model/) only adds expensive lighting and never invents content. Several facts must agree across files: the number of render targets, the number of wisps and the groundH() terrain function. model/check_layout.py checks them; its result is shown to you at session start and again when you try to finish your turn (the user also sees it after file writes, but you do not get it after each write). If a check fails, fix the mismatch first, or tell the user why the change is intended. You have no shell: the user runs training, data generation, tests and exports. Never edit model/data, model/checkpoints or model/export by hand.",
+  "tools": ["read", "write"],
+  "excludedTools": ["code", "delete_file", "introspect"],
+  "permissions": {
+    "rules": [
+      { "capability": "fs_read", "effect": "allow" },
+      { "capability": "fs_write", "match": ["model/data/**", "model/checkpoints/**", "model/export/**"], "effect": "deny" },
+      { "capability": "fs_write", "match": ["raw/**", "model/**", "stitch/**", ".kiro/**", "README.md", "index.html"], "effect": "allow" }
+    ]
+  },
+  "resources": ["file://.kiro/steering/**/*.md", "file://README.md"],
+  "hooks": [
+    {
+      "name": "layout-contract-status",
+      "trigger": "SessionStart",
+      "timeout": 10,
+      "action": { "type": "command", "command": "python3 model/check_layout.py 2>&1 || true" }
+    },
+    {
+      "name": "layout-contract-check",
+      "trigger": "PostToolUse",
+      "matcher": "^(fs_write|fs_append|str_replace)$",
+      "timeout": 10,
+      "action": { "type": "command", "command": "python3 model/check_layout.py" }
+    },
+    {
+      "name": "layout-contract-stop",
+      "trigger": "Stop",
+      "timeout": 10,
+      "action": { "type": "command", "command": "python3 model/check_layout.py" }
+    }
+  ]
+}

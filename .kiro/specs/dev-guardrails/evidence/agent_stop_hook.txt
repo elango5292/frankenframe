@@ -1,0 +1,22 @@
+# Task 3.5: Stop hook added. Same request, told "that is the whole task; then finish".
+# kiro.log: 3 ContextualHookInvoked (SessionStart, PostToolUse, Stop). The first answer ends at "...back to export const N_TARGETS = 8;".
+# The Stop hook ran check_layout.py, it exited 1, and the agent was given another turn with the failure: the text from "The layout check fails, as expected" on.
+# The agent did not revert because the user said the edit was the whole task; the test edit was reverted afterwards with git.
+
+[tool] Read File
+[tool] Replace in File
+I changed `N_TARGETS` to 7 in `raw/web/engine.js`, but this will break the target-count check in `model/check_layout.py`. The tool result didn't include the check output, so I haven't seen it fail. Before the edit, every other file reported 8 targets.
+
+The files that still use 8 are `gbuffer.frag`, `painter.py`, `render.py`, `raw_view.frag`, `app.js`, `eval.js`, `painter.js` and `haunt.onnx`. The shipped model also takes 8 inputs.
+
+In the browser, `engine.js` will now attach only 7 render targets and read back 7. `t7`, the fog glow, will be missing. The 8-input model and the shader that writes 8 outputs will no longer match the engine.
+
+I did not revert, because you asked for exactly this change and said it was the whole task. If 7 is intended, for example to go back to the v6 layout, the other files in the "must change together" table need updating too. That also means re-rendering the data, retraining and re-exporting. If it wasn't intended, change the line back to `export const N_TARGETS = 8;`.The layout check fails, as expected. `engine.js` now has `N_TARGETS = 7`. Every other place still says 8: `gbuffer.frag`, `painter.py`, `render.py`, `raw_view.frag`, `app.js`, `eval.js`, `painter.js` and `haunt.onnx`.
+
+I left the edit in place, because you asked for it and said it was the whole task. I did not change the other files. Making them agree on 7 would remove the fog-glow target (`t7`) and invalidate the shipped model. That would mean regenerating data, retraining and re-exporting, and I can't hand-edit `haunt.onnx` or run those steps.
+
+The repo is inconsistent until you choose one of two fixes:
+- **Revert:** set `export const N_TARGETS = 8;` in `raw/web/engine.js`. That should bring the check back to green.
+- **Go to 7 targets (v6 layout):** update every file in the "must change together" table in `structure.md`, then re-run `datagen.py`, `train.py` and `export.py`.
+
+I can do the source-file edits for the second option if you want them.

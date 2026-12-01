@@ -1,0 +1,100 @@
+### engine.js N_TARGETS 8 -> 7
+FAIL targets:
+  values differ:
+  raw/shaders/gbuffer.frag (declared outputs) = 8
+  raw/web/engine.js (N_TARGETS) = 7
+  model/painter.py (N_TARGETS) = 8
+  model/render.py (N_TARGETS) = 8
+  raw/shaders/raw_view.frag (uG samplers) = 8
+  stitch/app.js (Painter.load inputs) = 8
+  stitch/eval.js (Painter.load inputs) = 8
+  model/web/painter.js (inputs default) = 8
+  model/export/haunt.onnx (graph inputs) = 8
+  -> Update every place together: .kiro/steering/structure.md, "Files that must change together when the G-buffer layout changes".
+FAIL targets: 10 problem(s)
+ok   manifest: bytes 1236746, widest_concat 7
+ok   wisps: 6 (scene.glsl 6, game.js 6, render.py 6, engine.js 6), home positions equal
+ok   ground: game.js, scene.glsl, render.py agree on 25 points
+exit 1
+
+### ship the 7-input v6 model as haunt.onnx
+FAIL targets:
+  values differ:
+  raw/shaders/gbuffer.frag (declared outputs) = 8
+  raw/web/engine.js (N_TARGETS) = 8
+  model/painter.py (N_TARGETS) = 8
+  model/render.py (N_TARGETS) = 8
+  raw/shaders/raw_view.frag (uG samplers) = 8
+  stitch/app.js (Painter.load inputs) = 8
+  stitch/eval.js (Painter.load inputs) = 8
+  model/web/painter.js (inputs default) = 8
+  model/export/haunt.onnx (graph inputs) = 7
+  -> Update every place together: .kiro/steering/structure.md, "Files that must change together when the G-buffer layout changes".
+FAIL manifest:
+  manifest does not describe this model:
+  model/export/manifest.json (bytes) = 1236746
+  model/export/haunt.onnx (file size) = 1232072
+  -> Re-export with model/export.py so the manifest and the model come from the same run.
+FAIL targets: 10 problem(s)
+FAIL manifest: 3 problem(s)
+ok   wisps: 6 (scene.glsl 6, game.js 6, render.py 6, engine.js 6), home positions equal
+ok   ground: game.js, scene.glsl, render.py agree on 25 points
+exit 1
+
+### drop uG7 from raw_view.frag
+FAIL targets:
+  values differ:
+  raw/shaders/gbuffer.frag (declared outputs) = 8
+  raw/web/engine.js (N_TARGETS) = 8
+  model/painter.py (N_TARGETS) = 8
+  model/render.py (N_TARGETS) = 8
+  raw/shaders/raw_view.frag (uG samplers) = 7
+  stitch/app.js (Painter.load inputs) = 8
+  stitch/eval.js (Painter.load inputs) = 8
+  model/web/painter.js (inputs default) = 8
+  model/export/haunt.onnx (graph inputs) = 8
+  -> Update every place together: .kiro/steering/structure.md, "Files that must change together when the G-buffer layout changes".
+FAIL targets: 10 problem(s)
+ok   manifest: bytes 1236746, widest_concat 7
+ok   wisps: 6 (scene.glsl 6, game.js 6, render.py 6, engine.js 6), home positions equal
+ok   ground: game.js, scene.glsl, render.py agree on 25 points
+exit 1
+
+### NUM_WISPS 6 -> 5 in scene.glsl
+FAIL wisps:
+  values differ:
+  raw/shaders/scene.glsl (NUM_WISPS) = 5
+  raw/web/game.js (len(WISP_HOME)) = 6
+  model/render.py (len(DEFAULT_WISPS)) = 6
+  raw/web/engine.js (Float32Array(18) / 3) = 6
+  -> NUM_WISPS, WISP_HOME, DEFAULT_WISPS and the uWisps Float32Array must agree, and the two home lists must be the same points.
+ok   targets: 8 (gbuffer.frag 8, engine.js 8, painter.py 8, render.py 8, raw_view.frag 8, app.js 8, eval.js 8, painter.js 8, haunt.onnx 8)
+ok   manifest: bytes 1236746, widest_concat 7
+FAIL wisps: 5 problem(s)
+ok   ground: game.js, scene.glsl, render.py agree on 25 points
+exit 1
+
+### groundH coefficient 0.18 -> 0.19 in game.js only
+FAIL ground:
+  terrain height differs at (x=-19.0, z=-19.0):
+  raw/shaders/scene.glsl (groundH) = 0.0003483111191931697   expression: 0.18 * sin(0.31 * x) * cos(0.23 * z) + 0.06 * sin(1.13 * x + 0.71 * z)
+  raw/web/game.js (ground height) = -0.0009380119945394429   expression: 0.19 * sin(0.31 * x) * cos(0.23 * z) + 0.06 * sin(1.13 * x + 0.71 * z)
+  -> game.js and render.py mirror groundH() in scene.glsl: change all three together.
+ok   targets: 8 (gbuffer.frag 8, engine.js 8, painter.py 8, render.py 8, raw_view.frag 8, app.js 8, eval.js 8, painter.js 8, haunt.onnx 8)
+ok   manifest: bytes 1236746, widest_concat 7
+ok   wisps: 6 (scene.glsl 6, game.js 6, render.py 6, engine.js 6), home positions equal
+FAIL ground: 1 problem(s)
+exit 1
+
+### sin -> cos in game.js groundH
+FAIL ground:
+  terrain height differs at (x=-19.0, z=-19.0):
+  raw/shaders/scene.glsl (groundH) = 0.0003483111191931697   expression: 0.18 * sin(0.31 * x) * cos(0.23 * z) + 0.06 * sin(1.13 * x + 0.71 * z)
+  raw/web/game.js (ground height) = -0.03231934541841332   expression: 0.18 * cos(0.31 * x) * cos(0.23 * z) + 0.06 * sin(1.13 * x + 0.71 * z)
+  -> game.js and render.py mirror groundH() in scene.glsl: change all three together.
+ok   targets: 8 (gbuffer.frag 8, engine.js 8, painter.py 8, render.py 8, raw_view.frag 8, app.js 8, eval.js 8, painter.js 8, haunt.onnx 8)
+ok   manifest: bytes 1236746, widest_concat 7
+ok   wisps: 6 (scene.glsl 6, game.js 6, render.py 6, engine.js 6), home positions equal
+FAIL ground: 1 problem(s)
+exit 1
+

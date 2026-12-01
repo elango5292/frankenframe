@@ -1,0 +1,7 @@
+Workspace: ~/dev/frankenframe-kiro/.kiro/agents
+Global:    ~/.kiro/agents
+
+--
+  frankenframe    Workspace     (v3 format) FrankenFrame development agent. Reads and edits source files only (no
+                                 shell). The engine/painter layout contract is checked at session start and after every
+                                 write.

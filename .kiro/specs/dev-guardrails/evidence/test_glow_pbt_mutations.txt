@@ -1,0 +1,29 @@
+### remove the 40 m clamp
+ok   (a) finite and not negative
+ok   (b) non-decreasing in t_end
+FAIL (c) no effect beyond the 40 m range
+ok   (d) each wisp bounded by pi / (K * c)
+ok   (e) translation of camera and wisps leaves glow unchanged
+ok   (f) wisp colour scales its contribution linearly
+FAIL (g) closed form matches the numerical quadrature
+
+### drop 1/K from c
+ok   (a) finite and not negative
+ok   (b) non-decreasing in t_end
+ok   (c) no effect beyond the 40 m range
+FAIL (d) each wisp bounded by pi / (K * c)
+ok   (e) translation of camera and wisps leaves glow unchanged
+ok   (f) wisp colour scales its contribution linearly
+FAIL (g) closed form matches the numerical quadrature
+
+### sign error: atan(+t0/c) instead of atan(-t0/c)
+FAIL (a) finite and not negative
+FAIL (b) non-decreasing in t_end
+ok   (c) no effect beyond the 40 m range
+ok   (d) each wisp bounded by pi / (K * c)
+ok   (e) translation of camera and wisps leaves glow unchanged
+ok   (f) wisp colour scales its contribution linearly
+FAIL (g) closed form matches the numerical quadrature
+
+### unmodified
+ALL PROPERTIES PASSED
