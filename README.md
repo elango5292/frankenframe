@@ -193,8 +193,8 @@ cd model && ../.venv/bin/python test_glow_pbt.py        # property-based tests o
 ```
 
 The Kiro agent in `.kiro/agents/frankenframe.json` runs the layout check through hooks: at session
-start, after every file write, and again when the agent tries to finish, so it can't end a turn with
-the engine and painter out of sync.
+start, after every file write (shown to you), and again when the agent tries to finish. A failing
+check there gives the agent another turn with the failure, so it has to fix the mismatch or explain it.
 
 ## Layout
 
