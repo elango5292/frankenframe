@@ -182,6 +182,20 @@ Close other tabs that use the GPU first: a second open demo tab raised the measu
 about 41 ms to 47 ms in one run. A model with seven inputs (v6) and one with eight (v7) both work;
 the page feeds each only the inputs it declares.
 
+### Guardrails
+
+Two checks guard the things that silently break this project (spec and evidence in
+`.kiro/specs/dev-guardrails/`):
+
+```bash
+python3 model/check_layout.py                           # engine and painter agree: 8 targets in 9 places, 6 wisps, one terrain function in 3 languages
+cd model && ../.venv/bin/python test_glow_pbt.py        # property-based tests of the fog-glow math (needs hypothesis)
+```
+
+The Kiro agent in `.kiro/agents/frankenframe.json` runs the layout check through hooks: at session
+start, after every file write, and again when the agent tries to finish, so it can't end a turn with
+the engine and painter out of sync.
+
 ## Layout
 
 ```
@@ -205,6 +219,8 @@ model/                     the brain: the painter
   migrate_ckpt.py            adds the fog-glow input to a v6 checkpoint (6 zero stem columns)
   eval_ckpt.py               held-out PSNR of a checkpoint
   test_glow.py               checks for the fog-glow term (closed form, shader constants, G-buffer channels)
+  test_glow_pbt.py           property-based tests of the fog-glow closed form (hypothesis)
+  check_layout.py            cross-file check of the engine/painter contract (stdlib only)
   web/painter.js             onnxruntime-web wrapper
   export/haunt.onnx          the shipped painter (v7, eight inputs)
   export/v6/                 the previous painter (seven inputs, no fog glow), kept for comparison
@@ -212,6 +228,9 @@ stitch/                    the stitches: the demo page that wires engine → pai
   index.html, app.js         the demo
   eval.html, eval.js         the measurement harness (PSNR per view, halo metric, stage timings)
 .kiro/specs/wisp-fog-glow/ the Kiro spec for the fog-glow change: requirements, design, tasks, evidence
+.kiro/specs/dev-guardrails/ the Kiro spec for the two checks and the agent hooks
+.kiro/agents/frankenframe.json  Kiro CLI agent: no shell, hooks run check_layout.py
+.kiro/steering/            product, tech and structure notes Kiro loads every session
 ```
 
 ## Honest numbers
